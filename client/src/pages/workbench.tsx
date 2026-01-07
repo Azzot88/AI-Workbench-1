@@ -67,7 +67,7 @@ export default function Workbench() {
     <Layout>
       <div className="flex flex-col h-full bg-background overflow-y-auto">
         {/* Input Header Area - Dark Card Style */}
-        <div className="w-full p-4 md:p-6 shrink-0 flex flex-col gap-6 z-10">
+        <div className="w-full p-2 md:p-4 shrink-0 flex flex-col gap-6 z-10">
            
            <div className="w-full max-w-6xl mx-auto bg-card rounded-xl border border-border/50 p-3 md:p-4 shadow-xl relative overflow-hidden group">
               {/* Subtle gradient glow effect */}
