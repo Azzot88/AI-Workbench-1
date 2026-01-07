@@ -191,19 +191,19 @@ export default function Workbench() {
                         <SelectItem value="1:1" className="cursor-pointer">
                            <div className="flex items-center gap-2">
                              <div className="w-4 h-4 border-2 border-current rounded-sm" />
-                             <span>1:1 Square</span>
+                             <span>1:1</span>
                            </div>
                         </SelectItem>
                         <SelectItem value="2:3" className="cursor-pointer">
                            <div className="flex items-center gap-2">
                              <div className="w-3 h-4 border-2 border-current rounded-sm" />
-                             <span>{activeTab === 'video' ? '9:16 Portrait' : '2:3 Portrait'}</span>
+                             <span>{activeTab === 'video' ? '9:16' : '2:3'}</span>
                            </div>
                         </SelectItem>
                         <SelectItem value="3:2" className="cursor-pointer">
                            <div className="flex items-center gap-2">
                              <div className="w-4 h-3 border-2 border-current rounded-sm" />
-                             <span>{activeTab === 'video' ? '16:9 Landscape' : '3:2 Landscape'}</span>
+                             <span>{activeTab === 'video' ? '16:9' : '3:2'}</span>
                            </div>
                         </SelectItem>
                       </SelectContent>
