@@ -16,6 +16,7 @@ import { useToast } from "@/hooks/use-toast";
 
 export default function Workbench() {
   const [activeTab, setActiveTab] = useState<"image" | "video">("image");
+  const [inputType, setInputType] = useState<"text" | "image">("text");
   const [selectedModelId, setSelectedModelId] = useState<string>("");
   const [prompt, setPrompt] = useState("");
   const [isGenerating, setIsGenerating] = useState(false);
@@ -76,17 +77,44 @@ export default function Workbench() {
                 
                 {/* Prompt Area - Large & Central */}
                 <div className="relative group">
-                   <div className="absolute top-4 left-4 z-10 bg-muted/50 p-1 rounded-lg inline-flex">
-                    <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as "image" | "video")} className="w-auto">
-                      <TabsList className="bg-transparent h-7 p-0 gap-1">
-                        <TabsTrigger value="image" className="px-2 h-7 data-[state=active]:bg-background data-[state=active]:text-foreground text-muted-foreground transition-all">
-                          <ImageIcon className="w-4 h-4" />
-                        </TabsTrigger>
-                        <TabsTrigger value="video" className="px-2 h-7 data-[state=active]:bg-background data-[state=active]:text-foreground text-muted-foreground transition-all">
-                          <Video className="w-4 h-4" />
-                        </TabsTrigger>
-                      </TabsList>
-                    </Tabs>
+                   <div className="absolute top-4 left-4 z-10 flex items-center gap-2">
+                     <div className="bg-muted/50 p-1 rounded-lg inline-flex">
+                      <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as "image" | "video")} className="w-auto">
+                        <TabsList className="bg-transparent h-7 p-0 gap-1">
+                          <TabsTrigger value="image" className="px-2 h-7 data-[state=active]:bg-background data-[state=active]:text-foreground text-muted-foreground transition-all">
+                            <ImageIcon className="w-4 h-4" />
+                          </TabsTrigger>
+                          <TabsTrigger value="video" className="px-2 h-7 data-[state=active]:bg-background data-[state=active]:text-foreground text-muted-foreground transition-all">
+                            <Video className="w-4 h-4" />
+                          </TabsTrigger>
+                        </TabsList>
+                      </Tabs>
+                     </div>
+                     
+                     <div className="flex items-center gap-1 bg-muted/50 p-1 rounded-lg">
+                        <button 
+                          onClick={() => setInputType("text")}
+                          className={cn(
+                            "px-3 py-1 rounded-md text-xs font-medium transition-all",
+                            inputType === "text" 
+                              ? "bg-background text-foreground shadow-sm" 
+                              : "text-muted-foreground hover:text-foreground hover:bg-background/50"
+                          )}
+                        >
+                          Text to {activeTab === "image" ? "Image" : "Video"}
+                        </button>
+                        <button 
+                          onClick={() => setInputType("image")}
+                          className={cn(
+                            "px-3 py-1 rounded-md text-xs font-medium transition-all",
+                            inputType === "image" 
+                              ? "bg-background text-foreground shadow-sm" 
+                              : "text-muted-foreground hover:text-foreground hover:bg-background/50"
+                          )}
+                        >
+                          Image to {activeTab === "image" ? "Image" : "Video"}
+                        </button>
+                     </div>
                    </div>
 
                    <Textarea 
