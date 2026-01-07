@@ -137,7 +137,17 @@ export default function Workbench() {
                   <Select value={selectedModelId} onValueChange={setSelectedModelId}>
                     <SelectTrigger className="w-[200px] h-9 bg-transparent border-none hover:bg-white/5 transition-colors focus:ring-0 shadow-none text-muted-foreground hover:text-foreground">
                        {selectedModel ? (
-                          <span className="font-medium text-foreground">{selectedModel.name}</span>
+                         <div className="flex items-center gap-2 overflow-hidden">
+                           <div className="shrink-0">
+                             {selectedModel.provider === 'openai' ? <Hexagon className="w-4 h-4 text-green-400" /> : 
+                              selectedModel.provider === 'replicate' ? <Box className="w-4 h-4 text-blue-400" /> :
+                              <Zap className="w-4 h-4 text-yellow-400" />}
+                           </div>
+                           <div className="flex flex-col items-start gap-0.5 min-w-0">
+                             <span className="font-medium text-foreground text-sm truncate leading-none">{selectedModel.name}</span>
+                             <span className="text-[10px] text-muted-foreground truncate leading-none">{selectedModel.provider} • {selectedModel.cost}c</span>
+                           </div>
+                         </div>
                        ) : (
                           <SelectValue placeholder="Select Model" />
                        )}
@@ -160,20 +170,10 @@ export default function Workbench() {
                                 {model.name}
                               </span>
                               
-                              {/* Line 2: Description */}
-                              <span className="text-xs text-muted-foreground line-clamp-1">
+                              {/* Line 2: Description (Expanded to 2 lines) */}
+                              <span className="text-xs text-muted-foreground line-clamp-2">
                                 {model.description}
                               </span>
-
-                              {/* Line 3: Meta Info */}
-                              <div className="flex items-center gap-2 mt-0.5">
-                                <span className="text-[10px] uppercase font-mono tracking-wider text-muted-foreground/70 bg-muted/30 px-1.5 py-0.5 rounded">
-                                  {model.provider}
-                                </span>
-                                <span className="text-[10px] text-muted-foreground/70">
-                                  • {model.cost} Credits
-                                </span>
-                              </div>
                             </div>
                           </div>
                         </SelectItem>
