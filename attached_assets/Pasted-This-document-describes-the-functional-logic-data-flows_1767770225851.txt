@@ -1,0 +1,81 @@
+This document describes the functional logic, data flows, and component interactions of the ArtLine application. It is intended as a guide for reproducing the system's capabilities in a completely new design.
+
+1. Core "Workbench" (Generation Engine)
+The heart of the application is the content generation interface. The logic assumes a "Guest-first" experience that seamlessly transitions to authenticated usage.
+
+Inputs & State
+Modes:
+Text-to-Image: Standard prompt-based generation.
+Image-to-Image: Upload an init image + prompt.
+Video: Text-to-Video or Image-to-Video generation.
+Model Selection:
+Models are fetched dynamically via API (/models/for-ui).
+Selection Logic: The UI must filter valid models based on the current mode (e.g., conceal video models when in Image mode).
+Parameters: Each model json object contains a ui_config or inputs schema. The UI renders appropriate controls (e.g., Aspect Ratio buttons 1:1, 16:9) based on this schema.
+Cost Calculation:
+Variable cost per model (e.g. Standard=10 credits, Premium=50).
+Frontend displays estimated cost visually before submission.
+Submission Flow
+Validation: Check for required fields (Prompt) and Balance (Client-side check + Server-side 402).
+API Call: POST /jobs/new with JSON payload { model_id, prompt, params, kind }.
+Response: Returns { job_id, status: "queued" }.
+Optimistic Update: The UI immediately triggers a "Gallery Refresh" event (jobsChanged) to show the new job in a "Queued" state at the top of the feed.
+2. Real-time Results & Gallery
+The gallery acts as both a history view and a status dashboard.
+
+Job Lifecycle (Polled)
+Status Loop: The application does not use WebSockets. Instead, individual Job Cards use HTMX/Long Polling on /jobs/{id}/sync.
+States:
+Queued / Running: Card shows a spinner/loader. Polls every 3s.
+Succeeded: Card replaces itself with the final image/video. Polling stops.
+Failed: Card shows an error message. Polling stops.
+Infinite Scroll
+Pagination: The API (/gallery/page/{n}) returns HTML fragments of job cards.
+Trigger: A sentinel element (hidden div at bottom) triggers the next page load when scrolled into view.
+"My Session" Logic
+Sidebar Counter: Tracks the number of jobs created in the current browser session (or recent history).
+Navigation: Clicking this filters the view to show only the user's recent jobs.
+3. Sidebar & Navigation Architecture
+The app uses a persistent layout with context-aware navigation.
+
+Contexts
+Home/Workbench: Shows "Workbench", "Gallery", "My Session".
+Admin: Only visible to users with is_admin=True. Shows "Dashboard", "Models", "Providers", "Users".
+Billing: Shows "Balance", "Top Up", "History".
+User Menu (Navbar)
+Guest State:
+Main Action: "Log In".
+Hover/Dropdown: "Sign Up".
+Authenticated State:
+Display: User's Email (or Name if available).
+Dropdown: "Settings", "Log Out".
+Language Switcher
+Logic: Persists language preference (RU/EN/KK/KY) via URL prefix or Cookie.
+UI: Shows current active language code. Dropdown highlights active selection.
+4. Admin Management (Back-office)
+The 
+
+admin
+ context manages the AI infrastructure.
+
+Model Management
+Add/Edit Model:
+Ref: The internal ID used by the provider (e.g., stability-ai/sdxl).
+Provider: Selector (Replicate, OpenAI, Native).
+UI Config (JSON): A critical field. Admins manually define what inputs the user sees.
+Example: {"inputs": [{"name": "aspect_ratio", "type": "select", "options": ["1:1", "16:9"]}]}
+Costs: Define credit cost per generation.
+Visibility: Toggle is_active to show/hide in Workbench.
+Provider Configuration
+API Keys: Stored encrypted in the database.
+Mapping: Assign specific API keys to specific model families if needed.
+5. Billing & Accounts
+Credit System: Integer-based currency ("Credits").
+Auth: Standard Email/Password flow.
+Guest Jobs: Guests have a hidden "Guest Profile" tracked by cookie/session ID, with a small free credit limit.
+History: Users can view a table of all generations and transaction history (top-ups).
+6. Technical Data Flow Summary
+Frontend: Server-rendered HTML (Jinja2) + HTMX for dynamic partials.
+Backend: FastAPI (Async).
+Database: SQLAlchemy (Postgres/SQLite).
+Worker: Celery/Redis for handling long-running generation tasks asynchronous from the web request.
