@@ -209,18 +209,16 @@ export default function Workbench() {
                       </SelectContent>
                     </Select>
 
-                    {activeTab === 'image' && (
-                       <Select defaultValue="1080p">
-                         <SelectTrigger className="w-full md:w-[100px] h-9 bg-transparent border md:border-none border-border/50 rounded-lg hover:bg-white/5 transition-colors focus:ring-0 shadow-none text-muted-foreground hover:text-foreground">
-                           <SelectValue placeholder="Resolution" />
-                         </SelectTrigger>
-                         <SelectContent>
-                           <SelectItem value="720p">720p</SelectItem>
-                           <SelectItem value="1080p">1080p</SelectItem>
-                           <SelectItem value="4k">4K</SelectItem>
-                         </SelectContent>
-                       </Select>
-                    )}
+                    <Select defaultValue="1080p">
+                      <SelectTrigger className="w-full md:w-[100px] h-9 bg-transparent border md:border-none border-border/50 rounded-lg hover:bg-white/5 transition-colors focus:ring-0 shadow-none text-muted-foreground hover:text-foreground">
+                        <SelectValue placeholder="Resolution" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="720p">720p</SelectItem>
+                        <SelectItem value="1080p">1080p</SelectItem>
+                        <SelectItem value="4k">4K</SelectItem>
+                      </SelectContent>
+                    </Select>
                   </div>
 
                   <div className="hidden md:block flex-1" />
