@@ -78,27 +78,27 @@ export default function Workbench() {
                 {/* Prompt Area - Large & Central */}
                 <div className="relative group">
                    <div className="absolute top-4 left-4 z-10 flex items-center gap-2">
-                     <div className="bg-muted/50 p-1 rounded-lg inline-flex">
+                     <div className="bg-black/20 p-1 rounded-lg inline-flex backdrop-blur-sm">
                       <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as "image" | "video")} className="w-auto">
                         <TabsList className="bg-transparent h-7 p-0 gap-1">
-                          <TabsTrigger value="image" className="px-2 h-7 data-[state=active]:bg-background data-[state=active]:text-foreground text-muted-foreground transition-all">
+                          <TabsTrigger value="image" className="px-2 h-7 data-[state=active]:bg-white/10 data-[state=active]:text-foreground text-muted-foreground transition-all hover:bg-white/5 hover:text-foreground">
                             <ImageIcon className="w-4 h-4" />
                           </TabsTrigger>
-                          <TabsTrigger value="video" className="px-2 h-7 data-[state=active]:bg-background data-[state=active]:text-foreground text-muted-foreground transition-all">
+                          <TabsTrigger value="video" className="px-2 h-7 data-[state=active]:bg-white/10 data-[state=active]:text-foreground text-muted-foreground transition-all hover:bg-white/5 hover:text-foreground">
                             <Video className="w-4 h-4" />
                           </TabsTrigger>
                         </TabsList>
                       </Tabs>
                      </div>
                      
-                     <div className="flex items-center gap-1 bg-muted/50 p-1 rounded-lg">
+                     <div className="flex items-center gap-1 bg-black/20 p-1 rounded-lg backdrop-blur-sm">
                         <button 
                           onClick={() => setInputType("text")}
                           className={cn(
                             "px-3 py-1 rounded-md text-xs font-medium transition-all",
                             inputType === "text" 
-                              ? "bg-background text-foreground shadow-sm" 
-                              : "text-muted-foreground hover:text-foreground hover:bg-background/50"
+                              ? "bg-white/10 text-foreground shadow-sm" 
+                              : "text-muted-foreground hover:text-foreground hover:bg-white/5"
                           )}
                         >
                           Text to {activeTab === "image" ? "Image" : "Video"}
@@ -108,8 +108,8 @@ export default function Workbench() {
                           className={cn(
                             "px-3 py-1 rounded-md text-xs font-medium transition-all",
                             inputType === "image" 
-                              ? "bg-background text-foreground shadow-sm" 
-                              : "text-muted-foreground hover:text-foreground hover:bg-background/50"
+                              ? "bg-white/10 text-foreground shadow-sm" 
+                              : "text-muted-foreground hover:text-foreground hover:bg-white/5"
                           )}
                         >
                           Image to {activeTab === "image" ? "Image" : "Video"}
@@ -121,21 +121,21 @@ export default function Workbench() {
                       placeholder={activeTab === 'image' 
                         ? "Describe the image you want to create..." 
                         : "Describe the video motion and scene..."}
-                      className="min-h-[160px] resize-none font-mono text-base bg-background/30 border-border/50 focus:border-primary/50 focus:ring-0 transition-all placeholder:text-muted-foreground/50 rounded-lg p-4 pt-14"
+                      className="min-h-[200px] resize-none font-mono text-base bg-transparent border-none focus:ring-0 shadow-none transition-all placeholder:text-muted-foreground/40 rounded-none p-4 pt-16"
                       value={prompt}
                       onChange={(e) => setPrompt(e.target.value)}
                     />
-                    <div className="absolute bottom-3 right-3 text-xs text-muted-foreground/50 pointer-events-none">
+                    <div className="absolute bottom-3 right-3 text-xs text-muted-foreground/30 pointer-events-none">
                       {prompt.length} chars
                     </div>
                 </div>
 
                 {/* Controls Bar */}
-                <div className="flex items-center gap-4">
+                <div className="flex items-center gap-2 px-2 pb-2">
                   
                   {/* Model Selector Pill */}
                   <Select value={selectedModelId} onValueChange={setSelectedModelId}>
-                    <SelectTrigger className="w-[200px] h-10 bg-muted/30 border-border/50 hover:bg-muted/50 transition-colors">
+                    <SelectTrigger className="w-[180px] h-9 bg-transparent border-none hover:bg-white/5 transition-colors focus:ring-0 shadow-none text-muted-foreground hover:text-foreground">
                       <SelectValue placeholder="Select Model" />
                     </SelectTrigger>
                     <SelectContent>
@@ -151,7 +151,7 @@ export default function Workbench() {
                   {activeTab === 'image' && (
                      <div className="flex items-center gap-2">
                        <Select defaultValue="1:1">
-                         <SelectTrigger className="w-[120px] h-10 bg-muted/30 border-border/50 hover:bg-muted/50 transition-colors">
+                         <SelectTrigger className="w-[100px] h-9 bg-transparent border-none hover:bg-white/5 transition-colors focus:ring-0 shadow-none text-muted-foreground hover:text-foreground">
                            <SelectValue placeholder="Ratio" />
                          </SelectTrigger>
                          <SelectContent>
@@ -162,7 +162,7 @@ export default function Workbench() {
                        </Select>
 
                        <Select defaultValue="30">
-                         <SelectTrigger className="w-[120px] h-10 bg-muted/30 border-border/50 hover:bg-muted/50 transition-colors">
+                         <SelectTrigger className="w-[100px] h-9 bg-transparent border-none hover:bg-white/5 transition-colors focus:ring-0 shadow-none text-muted-foreground hover:text-foreground">
                            <SelectValue placeholder="Quality" />
                          </SelectTrigger>
                          <SelectContent>
@@ -178,7 +178,7 @@ export default function Workbench() {
 
                   {/* Generate Button - Bright & Prominent */}
                   <Button 
-                    className="h-10 px-8 bg-[#FCD535] hover:bg-[#FCD535]/90 text-black font-bold text-sm shadow-[0_0_20px_-5px_rgba(252,213,53,0.3)] transition-all active:scale-95" 
+                    className="h-10 px-8 bg-[#FCD535] hover:bg-[#FCD535]/90 text-black font-bold text-sm shadow-[0_0_20px_-5px_rgba(252,213,53,0.3)] transition-all active:scale-95 rounded-lg" 
                     disabled={isGenerating || !prompt}
                     onClick={handleGenerate}
                   >
