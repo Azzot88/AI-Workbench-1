@@ -77,8 +77,8 @@ export default function Workbench() {
                 
                 {/* Prompt Area - Large & Central */}
                 <div className="relative group flex flex-col">
-                   <div className="relative md:absolute md:top-4 md:left-4 z-10 flex items-center gap-2 mb-2 md:mb-0 overflow-x-auto no-scrollbar">
-                     <div className="bg-black/20 p-1 rounded-lg inline-flex backdrop-blur-sm shrink-0">
+                   <div className="relative md:absolute md:top-4 md:left-4 z-10 flex flex-wrap items-center gap-2 mb-2 md:mb-0">
+                     <div className="bg-black/20 p-1 rounded-lg inline-flex backdrop-blur-sm">
                       <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as "image" | "video")} className="w-auto">
                         <TabsList className="bg-transparent h-7 p-0 gap-1">
                           <TabsTrigger value="image" className="px-2 h-7 data-[state=active]:bg-white/10 data-[state=active]:text-foreground text-muted-foreground transition-all hover:bg-white/5 hover:text-foreground">
