@@ -67,17 +67,17 @@ export default function Workbench() {
     <Layout>
       <div className="flex flex-col h-full bg-background">
         {/* Input Header Area - Dark Card Style */}
-        <div className="w-full p-6 shrink-0 flex flex-col gap-6 z-10">
+        <div className="w-full p-4 md:p-6 shrink-0 flex flex-col gap-6 z-10">
            
-           <div className="w-full max-w-6xl mx-auto bg-card rounded-xl border border-border/50 p-6 shadow-xl relative overflow-hidden group">
+           <div className="w-full max-w-6xl mx-auto bg-card rounded-xl border border-border/50 p-4 md:p-6 shadow-xl relative overflow-hidden group">
               {/* Subtle gradient glow effect */}
               <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-primary/50 to-transparent opacity-50" />
               
-              <div className="flex flex-col gap-6">
+              <div className="flex flex-col gap-4 md:gap-6">
                 
                 {/* Prompt Area - Large & Central */}
-                <div className="relative group">
-                   <div className="absolute top-4 left-4 z-10 flex items-center gap-2">
+                <div className="relative group flex flex-col">
+                   <div className="relative md:absolute md:top-4 md:left-4 z-10 flex flex-wrap items-center gap-2 mb-2 md:mb-0">
                      <div className="bg-black/20 p-1 rounded-lg inline-flex backdrop-blur-sm">
                       <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as "image" | "video")} className="w-auto">
                         <TabsList className="bg-transparent h-7 p-0 gap-1">
@@ -121,21 +121,21 @@ export default function Workbench() {
                       placeholder={activeTab === 'image' 
                         ? "Describe the image you want to create..." 
                         : "Describe the video motion and scene..."}
-                      className="min-h-[200px] resize-none font-mono text-base bg-transparent border-none focus:ring-0 shadow-none transition-all placeholder:text-muted-foreground/40 rounded-none p-4 pt-16"
+                      className="min-h-[120px] md:min-h-[200px] resize-none font-mono text-base bg-transparent border-none focus:ring-0 shadow-none transition-all placeholder:text-muted-foreground/40 rounded-none p-2 md:p-4 pt-4 md:pt-16"
                       value={prompt}
                       onChange={(e) => setPrompt(e.target.value)}
                     />
-                    <div className="absolute bottom-3 right-3 text-xs text-muted-foreground/30 pointer-events-none">
+                    <div className="absolute bottom-3 right-3 text-xs text-muted-foreground/30 pointer-events-none hidden md:block">
                       {prompt.length} chars
                     </div>
                 </div>
 
                 {/* Controls Bar */}
-                <div className="flex items-center gap-2 px-2 pb-2">
+                <div className="flex flex-col md:flex-row items-center gap-3 px-0 md:px-2 pb-2">
                   
                   {/* Model Selector Pill */}
                   <Select value={selectedModelId} onValueChange={setSelectedModelId}>
-                    <SelectTrigger className="w-[280px] h-auto min-h-[3rem] py-2 bg-transparent border-none hover:bg-white/5 transition-colors focus:ring-0 shadow-none text-muted-foreground hover:text-foreground">
+                    <SelectTrigger className="w-full md:w-[280px] h-auto min-h-[3rem] py-2 bg-transparent border md:border-none border-border/50 rounded-lg hover:bg-white/5 transition-colors focus:ring-0 shadow-none text-muted-foreground hover:text-foreground">
                        {selectedModel ? (
                          <div className="flex items-start gap-3 w-full text-left">
                            <div className="mt-0.5 shrink-0 bg-muted/20 p-1.5 rounded-md">
@@ -182,9 +182,9 @@ export default function Workbench() {
                   </Select>
 
                   {/* Settings Pills */}
-                  <div className="flex items-center gap-2">
+                  <div className="grid grid-cols-2 md:flex items-center gap-2 w-full md:w-auto">
                     <Select defaultValue="1:1">
-                      <SelectTrigger className="w-[90px] h-9 bg-transparent border-none hover:bg-white/5 transition-colors focus:ring-0 shadow-none text-muted-foreground hover:text-foreground px-2">
+                      <SelectTrigger className="w-full md:w-[90px] h-9 bg-transparent border md:border-none border-border/50 rounded-lg hover:bg-white/5 transition-colors focus:ring-0 shadow-none text-muted-foreground hover:text-foreground px-2">
                         <SelectValue placeholder="Ratio" />
                       </SelectTrigger>
                       <SelectContent className="min-w-[90px] w-[90px]">
@@ -211,7 +211,7 @@ export default function Workbench() {
 
                     {activeTab === 'image' && (
                        <Select defaultValue="30">
-                         <SelectTrigger className="w-[100px] h-9 bg-transparent border-none hover:bg-white/5 transition-colors focus:ring-0 shadow-none text-muted-foreground hover:text-foreground">
+                         <SelectTrigger className="w-full md:w-[100px] h-9 bg-transparent border md:border-none border-border/50 rounded-lg hover:bg-white/5 transition-colors focus:ring-0 shadow-none text-muted-foreground hover:text-foreground">
                            <SelectValue placeholder="Quality" />
                          </SelectTrigger>
                          <SelectContent>
@@ -223,11 +223,11 @@ export default function Workbench() {
                     )}
                   </div>
 
-                  <div className="flex-1" />
+                  <div className="hidden md:block flex-1" />
 
                   {/* Generate Button - Bright & Prominent */}
                   <Button 
-                    className="h-10 px-8 bg-[#FCD535] hover:bg-[#FCD535]/90 text-black font-bold text-sm shadow-[0_0_20px_-5px_rgba(252,213,53,0.3)] transition-all active:scale-95 rounded-lg" 
+                    className="w-full md:w-auto h-10 px-8 bg-[#FCD535] hover:bg-[#FCD535]/90 text-black font-bold text-sm shadow-[0_0_20px_-5px_rgba(252,213,53,0.3)] transition-all active:scale-95 rounded-lg" 
                     disabled={isGenerating || !prompt}
                     onClick={handleGenerate}
                   >
@@ -249,7 +249,7 @@ export default function Workbench() {
         </div>
 
         {/* Gallery / Results Area */}
-        <div className="flex-1 p-6 overflow-y-auto">
+        <div className="flex-1 p-4 md:p-6 overflow-y-auto">
            <div className="max-w-6xl mx-auto">
              <div className="flex items-center justify-between mb-8">
                <h2 className="text-2xl font-display font-semibold">Your Session</h2>
