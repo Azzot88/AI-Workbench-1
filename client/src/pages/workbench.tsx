@@ -184,7 +184,7 @@ export default function Workbench() {
                   {/* Settings Pills */}
                   <div className="flex items-center gap-2">
                     <Select defaultValue="1:1">
-                      <SelectTrigger className="w-[140px] h-9 bg-transparent border-none hover:bg-white/5 transition-colors focus:ring-0 shadow-none text-muted-foreground hover:text-foreground">
+                      <SelectTrigger className="w-[90px] h-9 bg-transparent border-none hover:bg-white/5 transition-colors focus:ring-0 shadow-none text-muted-foreground hover:text-foreground px-2">
                         <SelectValue placeholder="Ratio" />
                       </SelectTrigger>
                       <SelectContent>
