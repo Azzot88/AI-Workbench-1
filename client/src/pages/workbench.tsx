@@ -187,7 +187,7 @@ export default function Workbench() {
                       <SelectTrigger className="w-[90px] h-9 bg-transparent border-none hover:bg-white/5 transition-colors focus:ring-0 shadow-none text-muted-foreground hover:text-foreground px-2">
                         <SelectValue placeholder="Ratio" />
                       </SelectTrigger>
-                      <SelectContent>
+                      <SelectContent className="min-w-[90px] w-[90px]">
                         <SelectItem value="1:1" className="cursor-pointer">
                            <div className="flex items-center gap-2">
                              <div className="w-4 h-4 border-2 border-current rounded-sm" />
