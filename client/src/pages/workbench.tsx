@@ -135,17 +135,17 @@ export default function Workbench() {
                   
                   {/* Model Selector Pill */}
                   <Select value={selectedModelId} onValueChange={setSelectedModelId}>
-                    <SelectTrigger className="w-[200px] h-9 bg-transparent border-none hover:bg-white/5 transition-colors focus:ring-0 shadow-none text-muted-foreground hover:text-foreground">
+                    <SelectTrigger className="w-[280px] h-auto min-h-[3rem] py-2 bg-transparent border-none hover:bg-white/5 transition-colors focus:ring-0 shadow-none text-muted-foreground hover:text-foreground">
                        {selectedModel ? (
-                         <div className="flex items-center gap-2 overflow-hidden">
-                           <div className="shrink-0">
+                         <div className="flex items-start gap-3 w-full text-left">
+                           <div className="mt-0.5 shrink-0 bg-muted/20 p-1.5 rounded-md">
                              {selectedModel.provider === 'openai' ? <Hexagon className="w-4 h-4 text-green-400" /> : 
                               selectedModel.provider === 'replicate' ? <Box className="w-4 h-4 text-blue-400" /> :
                               <Zap className="w-4 h-4 text-yellow-400" />}
                            </div>
-                           <div className="flex flex-col items-start gap-0.5 min-w-0">
-                             <span className="font-medium text-foreground text-sm truncate leading-none">{selectedModel.name}</span>
-                             <span className="text-[10px] text-muted-foreground truncate leading-none">{selectedModel.provider} • {selectedModel.cost}c</span>
+                           <div className="flex flex-col gap-0.5 overflow-hidden">
+                             <span className="font-bold text-foreground text-sm leading-none">{selectedModel.name}</span>
+                             <span className="text-[10px] text-muted-foreground line-clamp-2 leading-tight text-wrap">{selectedModel.description}</span>
                            </div>
                          </div>
                        ) : (
