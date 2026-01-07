@@ -74,29 +74,26 @@ export default function Workbench() {
               
               <div className="flex flex-col gap-6">
                 
-                {/* Header: Mode Switcher */}
-                <div className="flex items-center justify-between">
-                  <div className="bg-muted/50 p-1 rounded-lg inline-flex">
+                {/* Prompt Area - Large & Central */}
+                <div className="relative group">
+                   <div className="absolute top-4 left-4 z-10 bg-muted/50 p-1 rounded-lg inline-flex">
                     <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as "image" | "video")} className="w-auto">
-                      <TabsList className="bg-transparent h-9">
-                        <TabsTrigger value="image" className="px-4 data-[state=active]:bg-background data-[state=active]:text-foreground text-muted-foreground transition-all">
-                          <ImageIcon className="w-4 h-4 mr-2" /> Text to Image
+                      <TabsList className="bg-transparent h-7 p-0 gap-1">
+                        <TabsTrigger value="image" className="px-2 h-7 data-[state=active]:bg-background data-[state=active]:text-foreground text-muted-foreground transition-all">
+                          <ImageIcon className="w-4 h-4" />
                         </TabsTrigger>
-                        <TabsTrigger value="video" className="px-4 data-[state=active]:bg-background data-[state=active]:text-foreground text-muted-foreground transition-all">
-                          <Video className="w-4 h-4 mr-2" /> Text to Video
+                        <TabsTrigger value="video" className="px-2 h-7 data-[state=active]:bg-background data-[state=active]:text-foreground text-muted-foreground transition-all">
+                          <Video className="w-4 h-4" />
                         </TabsTrigger>
                       </TabsList>
                     </Tabs>
-                  </div>
-                </div>
+                   </div>
 
-                {/* Prompt Area - Large & Central */}
-                <div className="relative">
                    <Textarea 
                       placeholder={activeTab === 'image' 
                         ? "Describe the image you want to create..." 
                         : "Describe the video motion and scene..."}
-                      className="min-h-[160px] resize-none font-mono text-base bg-background/30 border-border/50 focus:border-primary/50 focus:ring-0 transition-all placeholder:text-muted-foreground/50 rounded-lg p-4"
+                      className="min-h-[160px] resize-none font-mono text-base bg-background/30 border-border/50 focus:border-primary/50 focus:ring-0 transition-all placeholder:text-muted-foreground/50 rounded-lg p-4 pt-14"
                       value={prompt}
                       onChange={(e) => setPrompt(e.target.value)}
                     />
