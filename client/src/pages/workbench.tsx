@@ -210,14 +210,14 @@ export default function Workbench() {
                     </Select>
 
                     {activeTab === 'image' && (
-                       <Select defaultValue="30">
+                       <Select defaultValue="1080p">
                          <SelectTrigger className="w-full md:w-[100px] h-9 bg-transparent border md:border-none border-border/50 rounded-lg hover:bg-white/5 transition-colors focus:ring-0 shadow-none text-muted-foreground hover:text-foreground">
-                           <SelectValue placeholder="Quality" />
+                           <SelectValue placeholder="Resolution" />
                          </SelectTrigger>
                          <SelectContent>
-                           <SelectItem value="20">Fast (20)</SelectItem>
-                           <SelectItem value="30">Balanced (30)</SelectItem>
-                           <SelectItem value="50">High (50)</SelectItem>
+                           <SelectItem value="720p">720p</SelectItem>
+                           <SelectItem value="1080p">1080p</SelectItem>
+                           <SelectItem value="4k">4K</SelectItem>
                          </SelectContent>
                        </Select>
                     )}
