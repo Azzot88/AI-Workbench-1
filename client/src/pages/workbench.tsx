@@ -65,7 +65,7 @@ export default function Workbench() {
 
   return (
     <Layout>
-      <div className="flex flex-col h-full bg-background">
+      <div className="flex flex-col h-full bg-background overflow-y-auto">
         {/* Input Header Area - Dark Card Style */}
         <div className="w-full p-4 md:p-6 shrink-0 flex flex-col gap-6 z-10">
            
@@ -247,7 +247,7 @@ export default function Workbench() {
         </div>
 
         {/* Gallery / Results Area */}
-        <div className="flex-1 p-4 md:p-6 overflow-y-auto">
+        <div className="flex-1 p-4 md:p-6">
            <div className="max-w-6xl mx-auto">
              <div className="flex items-center justify-between mb-8">
                <h2 className="text-2xl font-display font-semibold">Your Session</h2>
