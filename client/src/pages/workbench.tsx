@@ -64,142 +64,128 @@ export default function Workbench() {
 
   return (
     <Layout>
-      <div className="flex flex-col h-full">
-        {/* Input Header Area */}
-        <div className="w-full border-b border-sidebar-border bg-card/30 p-6 shrink-0 flex flex-col gap-6 shadow-sm z-10">
-          
-          {/* Top Row: Mode & Model & Settings */}
-          <div className="flex items-start justify-between gap-8">
-            <div className="flex flex-col gap-4 flex-1">
-              <div className="flex items-center gap-6">
-                <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as "image" | "video")} className="w-auto">
-                  <TabsList>
-                    <TabsTrigger value="image" className="flex items-center gap-2">
-                      <ImageIcon className="w-4 h-4" /> Text to Image
-                    </TabsTrigger>
-                    <TabsTrigger value="video" className="flex items-center gap-2">
-                      <Video className="w-4 h-4" /> Text to Video
-                    </TabsTrigger>
-                  </TabsList>
-                </Tabs>
+      <div className="flex flex-col h-full bg-background">
+        {/* Input Header Area - Dark Card Style */}
+        <div className="w-full p-6 shrink-0 flex flex-col gap-6 z-10">
+           
+           <div className="w-full max-w-6xl mx-auto bg-card rounded-xl border border-border/50 p-6 shadow-xl relative overflow-hidden group">
+              {/* Subtle gradient glow effect */}
+              <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-primary/50 to-transparent opacity-50" />
+              
+              <div className="flex flex-col gap-6">
+                
+                {/* Header: Mode Switcher */}
+                <div className="flex items-center justify-between">
+                  <div className="bg-muted/50 p-1 rounded-lg inline-flex">
+                    <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as "image" | "video")} className="w-auto">
+                      <TabsList className="bg-transparent h-9">
+                        <TabsTrigger value="image" className="px-4 data-[state=active]:bg-background data-[state=active]:text-foreground text-muted-foreground transition-all">
+                          <ImageIcon className="w-4 h-4 mr-2" /> Text to Image
+                        </TabsTrigger>
+                        <TabsTrigger value="video" className="px-4 data-[state=active]:bg-background data-[state=active]:text-foreground text-muted-foreground transition-all">
+                          <Video className="w-4 h-4 mr-2" /> Text to Video
+                        </TabsTrigger>
+                      </TabsList>
+                    </Tabs>
+                  </div>
+                </div>
 
-                <div className="h-8 w-px bg-border" />
+                {/* Prompt Area - Large & Central */}
+                <div className="relative">
+                   <Textarea 
+                      placeholder={activeTab === 'image' 
+                        ? "Describe the image you want to create..." 
+                        : "Describe the video motion and scene..."}
+                      className="min-h-[160px] resize-none font-mono text-base bg-background/30 border-border/50 focus:border-primary/50 focus:ring-0 transition-all placeholder:text-muted-foreground/50 rounded-lg p-4"
+                      value={prompt}
+                      onChange={(e) => setPrompt(e.target.value)}
+                    />
+                    <div className="absolute bottom-3 right-3 text-xs text-muted-foreground/50 pointer-events-none">
+                      {prompt.length} chars
+                    </div>
+                </div>
 
-                <div className="flex items-center gap-3 flex-1 max-w-md">
-                   <Label className="shrink-0">Model</Label>
-                   <Select value={selectedModelId} onValueChange={setSelectedModelId}>
-                    <SelectTrigger className="w-full">
-                      <SelectValue placeholder="Select a model" />
+                {/* Controls Bar */}
+                <div className="flex items-center gap-4">
+                  
+                  {/* Model Selector Pill */}
+                  <Select value={selectedModelId} onValueChange={setSelectedModelId}>
+                    <SelectTrigger className="w-[200px] h-10 bg-muted/30 border-border/50 hover:bg-muted/50 transition-colors">
+                      <SelectValue placeholder="Select Model" />
                     </SelectTrigger>
                     <SelectContent>
                       {filteredModels.map(model => (
                         <SelectItem key={model.id} value={model.id}>
-                          <div className="flex items-center justify-between w-full min-w-[200px]">
-                            <span>{model.name}</span>
-                            <span className="text-xs text-muted-foreground ml-2">{model.cost} credits</span>
-                          </div>
+                          <span className="font-medium">{model.name}</span>
                         </SelectItem>
                       ))}
                     </SelectContent>
                   </Select>
-                </div>
-              </div>
 
-              {/* Prompt Area - Wide */}
-              <div className="flex gap-4">
-                 <div className="flex-1 space-y-2">
-                    <Textarea 
-                      placeholder={activeTab === 'image' 
-                        ? "Describe the image you want to create..." 
-                        : "Describe the video motion and scene..."}
-                      className="h-24 resize-none font-mono text-sm bg-background/50 focus:ring-primary/50"
-                      value={prompt}
-                      onChange={(e) => setPrompt(e.target.value)}
-                    />
-                    <Input 
-                      placeholder="Negative prompt (what to exclude)..." 
-                      className="font-mono text-sm bg-background/50 border-transparent focus:border-input hover:border-input transition-colors h-9"
-                    />
-                 </div>
-                 
-                 <div className="w-[200px] flex flex-col gap-2 shrink-0">
-                    <Button 
-                      className="w-full h-full text-base font-semibold shadow-lg shadow-primary/20 bg-primary hover:bg-primary/90 transition-all active:scale-[0.98]" 
-                      disabled={isGenerating || !prompt}
-                      onClick={handleGenerate}
-                    >
-                      {isGenerating ? (
-                        <div className="flex flex-col items-center gap-1">
-                          <Loader2 className="h-5 w-5 animate-spin" />
-                          <span className="text-xs font-normal">Generating...</span>
-                        </div>
-                      ) : (
-                        <div className="flex flex-col items-center gap-1">
-                          <Sparkles className="h-5 w-5" />
-                          <span>Generate</span>
-                          <span className="text-[10px] font-normal opacity-80">{selectedModel?.cost || 0} Credits</span>
-                        </div>
-                      )}
-                    </Button>
-                 </div>
-              </div>
-            </div>
-
-            {/* Right Side Settings */}
-            <div className="w-[300px] shrink-0 space-y-5 pt-1">
-               {activeTab === 'image' && (
-                 <>
-                   <div className="grid grid-cols-2 gap-4">
-                     <div className="space-y-2">
-                       <Label className="text-xs text-muted-foreground uppercase tracking-wider">Aspect Ratio</Label>
+                  {/* Settings Pills */}
+                  {activeTab === 'image' && (
+                     <div className="flex items-center gap-2">
                        <Select defaultValue="1:1">
-                         <SelectTrigger>
-                           <SelectValue />
+                         <SelectTrigger className="w-[120px] h-10 bg-muted/30 border-border/50 hover:bg-muted/50 transition-colors">
+                           <SelectValue placeholder="Ratio" />
                          </SelectTrigger>
                          <SelectContent>
                            <SelectItem value="1:1">1:1 Square</SelectItem>
                            <SelectItem value="16:9">16:9 Landscape</SelectItem>
                            <SelectItem value="9:16">9:16 Portrait</SelectItem>
-                           <SelectItem value="21:9">21:9 Cinematic</SelectItem>
                          </SelectContent>
                        </Select>
-                     </div>
-                     <div className="space-y-2">
-                       <Label className="text-xs text-muted-foreground uppercase tracking-wider">Steps</Label>
+
                        <Select defaultValue="30">
-                         <SelectTrigger>
-                           <SelectValue />
+                         <SelectTrigger className="w-[120px] h-10 bg-muted/30 border-border/50 hover:bg-muted/50 transition-colors">
+                           <SelectValue placeholder="Quality" />
                          </SelectTrigger>
                          <SelectContent>
-                           <SelectItem value="20">20 (Fast)</SelectItem>
-                           <SelectItem value="30">30 (Balanced)</SelectItem>
-                           <SelectItem value="50">50 (High Quality)</SelectItem>
+                           <SelectItem value="20">Fast (20)</SelectItem>
+                           <SelectItem value="30">Balanced (30)</SelectItem>
+                           <SelectItem value="50">High (50)</SelectItem>
                          </SelectContent>
                        </Select>
                      </div>
-                   </div>
+                  )}
 
-                   <div className="space-y-3">
-                     <div className="flex items-center justify-between">
-                       <Label className="text-xs text-muted-foreground uppercase tracking-wider">Guidance Scale</Label>
-                       <span className="text-xs font-mono">{guidanceScale[0]}</span>
+                  <div className="flex-1" />
+
+                  {/* Generate Button - Bright & Prominent */}
+                  <Button 
+                    className="h-10 px-8 bg-[#FCD535] hover:bg-[#FCD535]/90 text-black font-bold text-sm shadow-[0_0_20px_-5px_rgba(252,213,53,0.3)] transition-all active:scale-95" 
+                    disabled={isGenerating || !prompt}
+                    onClick={handleGenerate}
+                  >
+                    {isGenerating ? (
+                      <>
+                        <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                        Generating...
+                      </>
+                    ) : (
+                      <>
+                        Generate <span className="ml-1 opacity-70 font-normal">{selectedModel?.cost || 0}</span> <Sparkles className="ml-2 h-4 w-4" />
+                      </>
+                    )}
+                  </Button>
+                </div>
+
+                {/* Footer Message */}
+                {selectedModel && (
+                  <div className="flex items-center justify-between text-xs text-muted-foreground pt-2 border-t border-border/30">
+                     <span>{selectedModel.description}</span>
+                     <div className="flex items-center gap-2">
+                        <div className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />
+                        <span>Ready to generate</span>
                      </div>
-                     <Slider 
-                       value={guidanceScale} 
-                       onValueChange={setGuidanceScale} 
-                       max={20} 
-                       step={0.5} 
-                       className="py-1"
-                     />
-                   </div>
-                 </>
-              )}
-            </div>
-          </div>
+                  </div>
+                )}
+              </div>
+           </div>
         </div>
 
         {/* Gallery / Results Area */}
-        <div className="flex-1 p-8 bg-background overflow-y-auto">
+        <div className="flex-1 p-6 overflow-y-auto">
            <div className="max-w-6xl mx-auto">
              <div className="flex items-center justify-between mb-8">
                <h2 className="text-2xl font-display font-semibold">Your Session</h2>
