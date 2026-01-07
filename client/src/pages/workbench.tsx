@@ -182,19 +182,34 @@ export default function Workbench() {
                   </Select>
 
                   {/* Settings Pills */}
-                  {activeTab === 'image' && (
-                     <div className="flex items-center gap-2">
-                       <Select defaultValue="1:1">
-                         <SelectTrigger className="w-[100px] h-9 bg-transparent border-none hover:bg-white/5 transition-colors focus:ring-0 shadow-none text-muted-foreground hover:text-foreground">
-                           <SelectValue placeholder="Ratio" />
-                         </SelectTrigger>
-                         <SelectContent>
-                           <SelectItem value="1:1">1:1 Square</SelectItem>
-                           <SelectItem value="16:9">16:9 Landscape</SelectItem>
-                           <SelectItem value="9:16">9:16 Portrait</SelectItem>
-                         </SelectContent>
-                       </Select>
+                  <div className="flex items-center gap-2">
+                    <Select defaultValue="1:1">
+                      <SelectTrigger className="w-[140px] h-9 bg-transparent border-none hover:bg-white/5 transition-colors focus:ring-0 shadow-none text-muted-foreground hover:text-foreground">
+                        <SelectValue placeholder="Ratio" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="1:1" className="cursor-pointer">
+                           <div className="flex items-center gap-2">
+                             <div className="w-4 h-4 border-2 border-current rounded-sm" />
+                             <span>1:1 Square</span>
+                           </div>
+                        </SelectItem>
+                        <SelectItem value="2:3" className="cursor-pointer">
+                           <div className="flex items-center gap-2">
+                             <div className="w-3 h-4 border-2 border-current rounded-sm" />
+                             <span>{activeTab === 'video' ? '9:16 Portrait' : '2:3 Portrait'}</span>
+                           </div>
+                        </SelectItem>
+                        <SelectItem value="3:2" className="cursor-pointer">
+                           <div className="flex items-center gap-2">
+                             <div className="w-4 h-3 border-2 border-current rounded-sm" />
+                             <span>{activeTab === 'video' ? '16:9 Landscape' : '3:2 Landscape'}</span>
+                           </div>
+                        </SelectItem>
+                      </SelectContent>
+                    </Select>
 
+                    {activeTab === 'image' && (
                        <Select defaultValue="30">
                          <SelectTrigger className="w-[100px] h-9 bg-transparent border-none hover:bg-white/5 transition-colors focus:ring-0 shadow-none text-muted-foreground hover:text-foreground">
                            <SelectValue placeholder="Quality" />
@@ -205,8 +220,8 @@ export default function Workbench() {
                            <SelectItem value="50">High (50)</SelectItem>
                          </SelectContent>
                        </Select>
-                     </div>
-                  )}
+                    )}
+                  </div>
 
                   <div className="flex-1" />
 
