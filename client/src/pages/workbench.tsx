@@ -9,7 +9,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { Slider } from "@/components/ui/slider";
-import { Loader2, Sparkles, Image as ImageIcon, Video, Wand2, RefreshCw } from "lucide-react";
+import { Loader2, Sparkles, Image as ImageIcon, Video, Wand2, RefreshCw, Box, Hexagon, Zap, Triangle } from "lucide-react";
 import { MODELS, MOCK_JOBS, type Model, type Job } from "@/lib/mock-data";
 import { cn } from "@/lib/utils";
 import { useToast } from "@/hooks/use-toast";
@@ -135,13 +135,47 @@ export default function Workbench() {
                   
                   {/* Model Selector Pill */}
                   <Select value={selectedModelId} onValueChange={setSelectedModelId}>
-                    <SelectTrigger className="w-[180px] h-9 bg-transparent border-none hover:bg-white/5 transition-colors focus:ring-0 shadow-none text-muted-foreground hover:text-foreground">
-                      <SelectValue placeholder="Select Model" />
+                    <SelectTrigger className="w-[200px] h-9 bg-transparent border-none hover:bg-white/5 transition-colors focus:ring-0 shadow-none text-muted-foreground hover:text-foreground">
+                       {selectedModel ? (
+                          <span className="font-medium text-foreground">{selectedModel.name}</span>
+                       ) : (
+                          <SelectValue placeholder="Select Model" />
+                       )}
                     </SelectTrigger>
-                    <SelectContent>
+                    <SelectContent className="w-[350px] p-0" align="start">
                       {filteredModels.map(model => (
-                        <SelectItem key={model.id} value={model.id}>
-                          <span className="font-medium">{model.name}</span>
+                        <SelectItem key={model.id} value={model.id} className="py-3 px-3 cursor-pointer focus:bg-accent/50">
+                          <div className="flex items-start gap-3 w-full">
+                            {/* Logo Icon */}
+                            <div className="mt-1 shrink-0 bg-muted/20 p-2 rounded-md">
+                              {model.provider === 'openai' ? <Hexagon className="w-5 h-5 text-green-400" /> : 
+                               model.provider === 'replicate' ? <Box className="w-5 h-5 text-blue-400" /> :
+                               <Zap className="w-5 h-5 text-yellow-400" />}
+                            </div>
+                            
+                            {/* 3-Line Layout */}
+                            <div className="flex flex-col gap-1 text-left w-full overflow-hidden">
+                              {/* Line 1: Name (Prominent) */}
+                              <span className="text-base font-bold text-foreground leading-none">
+                                {model.name}
+                              </span>
+                              
+                              {/* Line 2: Description */}
+                              <span className="text-xs text-muted-foreground line-clamp-1">
+                                {model.description}
+                              </span>
+
+                              {/* Line 3: Meta Info */}
+                              <div className="flex items-center gap-2 mt-0.5">
+                                <span className="text-[10px] uppercase font-mono tracking-wider text-muted-foreground/70 bg-muted/30 px-1.5 py-0.5 rounded">
+                                  {model.provider}
+                                </span>
+                                <span className="text-[10px] text-muted-foreground/70">
+                                  • {model.cost} Credits
+                                </span>
+                              </div>
+                            </div>
+                          </div>
                         </SelectItem>
                       ))}
                     </SelectContent>
