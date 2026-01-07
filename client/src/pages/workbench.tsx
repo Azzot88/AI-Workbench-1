@@ -64,141 +64,137 @@ export default function Workbench() {
 
   return (
     <Layout>
-      <div className="flex h-full">
-        {/* Input Column */}
-        <div className="w-[450px] border-r border-sidebar-border bg-card/30 p-6 overflow-y-auto flex flex-col gap-6">
+      <div className="flex flex-col h-full">
+        {/* Input Header Area */}
+        <div className="w-full border-b border-sidebar-border bg-card/30 p-6 shrink-0 flex flex-col gap-6 shadow-sm z-10">
           
-          <div>
-            <h2 className="text-lg font-display font-semibold mb-4">Create</h2>
-            <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as "image" | "video")} className="w-full">
-              <TabsList className="w-full grid grid-cols-2">
-                <TabsTrigger value="image" className="flex items-center gap-2">
-                  <ImageIcon className="w-4 h-4" /> Text to Image
-                </TabsTrigger>
-                <TabsTrigger value="video" className="flex items-center gap-2">
-                  <Video className="w-4 h-4" /> Text to Video
-                </TabsTrigger>
-              </TabsList>
-            </Tabs>
-          </div>
+          {/* Top Row: Mode & Model & Settings */}
+          <div className="flex items-start justify-between gap-8">
+            <div className="flex flex-col gap-4 flex-1">
+              <div className="flex items-center gap-6">
+                <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as "image" | "video")} className="w-auto">
+                  <TabsList>
+                    <TabsTrigger value="image" className="flex items-center gap-2">
+                      <ImageIcon className="w-4 h-4" /> Text to Image
+                    </TabsTrigger>
+                    <TabsTrigger value="video" className="flex items-center gap-2">
+                      <Video className="w-4 h-4" /> Text to Video
+                    </TabsTrigger>
+                  </TabsList>
+                </Tabs>
 
-          <div className="space-y-4">
-            <div className="space-y-2">
-              <Label>Model</Label>
-              <Select value={selectedModelId} onValueChange={setSelectedModelId}>
-                <SelectTrigger>
-                  <SelectValue placeholder="Select a model" />
-                </SelectTrigger>
-                <SelectContent>
-                  {filteredModels.map(model => (
-                    <SelectItem key={model.id} value={model.id}>
-                      <div className="flex items-center justify-between w-full min-w-[200px]">
-                        <span>{model.name}</span>
-                        <span className="text-xs text-muted-foreground ml-2">{model.cost} credits</span>
-                      </div>
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-              {selectedModel && (
-                <p className="text-xs text-muted-foreground mt-1">
-                  {selectedModel.description}
-                </p>
+                <div className="h-8 w-px bg-border" />
+
+                <div className="flex items-center gap-3 flex-1 max-w-md">
+                   <Label className="shrink-0">Model</Label>
+                   <Select value={selectedModelId} onValueChange={setSelectedModelId}>
+                    <SelectTrigger className="w-full">
+                      <SelectValue placeholder="Select a model" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {filteredModels.map(model => (
+                        <SelectItem key={model.id} value={model.id}>
+                          <div className="flex items-center justify-between w-full min-w-[200px]">
+                            <span>{model.name}</span>
+                            <span className="text-xs text-muted-foreground ml-2">{model.cost} credits</span>
+                          </div>
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+              </div>
+
+              {/* Prompt Area - Wide */}
+              <div className="flex gap-4">
+                 <div className="flex-1 space-y-2">
+                    <Textarea 
+                      placeholder={activeTab === 'image' 
+                        ? "Describe the image you want to create..." 
+                        : "Describe the video motion and scene..."}
+                      className="h-24 resize-none font-mono text-sm bg-background/50 focus:ring-primary/50"
+                      value={prompt}
+                      onChange={(e) => setPrompt(e.target.value)}
+                    />
+                    <Input 
+                      placeholder="Negative prompt (what to exclude)..." 
+                      className="font-mono text-sm bg-background/50 border-transparent focus:border-input hover:border-input transition-colors h-9"
+                    />
+                 </div>
+                 
+                 <div className="w-[200px] flex flex-col gap-2 shrink-0">
+                    <Button 
+                      className="w-full h-full text-base font-semibold shadow-lg shadow-primary/20 bg-primary hover:bg-primary/90 transition-all active:scale-[0.98]" 
+                      disabled={isGenerating || !prompt}
+                      onClick={handleGenerate}
+                    >
+                      {isGenerating ? (
+                        <div className="flex flex-col items-center gap-1">
+                          <Loader2 className="h-5 w-5 animate-spin" />
+                          <span className="text-xs font-normal">Generating...</span>
+                        </div>
+                      ) : (
+                        <div className="flex flex-col items-center gap-1">
+                          <Sparkles className="h-5 w-5" />
+                          <span>Generate</span>
+                          <span className="text-[10px] font-normal opacity-80">{selectedModel?.cost || 0} Credits</span>
+                        </div>
+                      )}
+                    </Button>
+                 </div>
+              </div>
+            </div>
+
+            {/* Right Side Settings */}
+            <div className="w-[300px] shrink-0 space-y-5 pt-1">
+               {activeTab === 'image' && (
+                 <>
+                   <div className="grid grid-cols-2 gap-4">
+                     <div className="space-y-2">
+                       <Label className="text-xs text-muted-foreground uppercase tracking-wider">Aspect Ratio</Label>
+                       <Select defaultValue="1:1">
+                         <SelectTrigger>
+                           <SelectValue />
+                         </SelectTrigger>
+                         <SelectContent>
+                           <SelectItem value="1:1">1:1 Square</SelectItem>
+                           <SelectItem value="16:9">16:9 Landscape</SelectItem>
+                           <SelectItem value="9:16">9:16 Portrait</SelectItem>
+                           <SelectItem value="21:9">21:9 Cinematic</SelectItem>
+                         </SelectContent>
+                       </Select>
+                     </div>
+                     <div className="space-y-2">
+                       <Label className="text-xs text-muted-foreground uppercase tracking-wider">Steps</Label>
+                       <Select defaultValue="30">
+                         <SelectTrigger>
+                           <SelectValue />
+                         </SelectTrigger>
+                         <SelectContent>
+                           <SelectItem value="20">20 (Fast)</SelectItem>
+                           <SelectItem value="30">30 (Balanced)</SelectItem>
+                           <SelectItem value="50">50 (High Quality)</SelectItem>
+                         </SelectContent>
+                       </Select>
+                     </div>
+                   </div>
+
+                   <div className="space-y-3">
+                     <div className="flex items-center justify-between">
+                       <Label className="text-xs text-muted-foreground uppercase tracking-wider">Guidance Scale</Label>
+                       <span className="text-xs font-mono">{guidanceScale[0]}</span>
+                     </div>
+                     <Slider 
+                       value={guidanceScale} 
+                       onValueChange={setGuidanceScale} 
+                       max={20} 
+                       step={0.5} 
+                       className="py-1"
+                     />
+                   </div>
+                 </>
               )}
             </div>
-
-            <div className="space-y-2">
-              <Label>Prompt</Label>
-              <Textarea 
-                placeholder={activeTab === 'image' 
-                  ? "Describe the image you want to create..." 
-                  : "Describe the video motion and scene..."}
-                className="h-32 resize-none font-mono text-sm bg-background/50 focus:ring-primary/50"
-                value={prompt}
-                onChange={(e) => setPrompt(e.target.value)}
-              />
-            </div>
-
-            <div className="space-y-2">
-              <Label>Negative Prompt</Label>
-              <Input 
-                placeholder="What to exclude (e.g. blurry, distorted)" 
-                className="font-mono text-sm bg-background/50"
-              />
-            </div>
-
-            {activeTab === 'image' && (
-               <>
-                 <div className="grid grid-cols-2 gap-4">
-                   <div className="space-y-2">
-                     <Label>Aspect Ratio</Label>
-                     <Select defaultValue="1:1">
-                       <SelectTrigger>
-                         <SelectValue />
-                       </SelectTrigger>
-                       <SelectContent>
-                         <SelectItem value="1:1">1:1 Square</SelectItem>
-                         <SelectItem value="16:9">16:9 Landscape</SelectItem>
-                         <SelectItem value="9:16">9:16 Portrait</SelectItem>
-                         <SelectItem value="21:9">21:9 Cinematic</SelectItem>
-                       </SelectContent>
-                     </Select>
-                   </div>
-                   <div className="space-y-2">
-                     <Label>Steps</Label>
-                     <Select defaultValue="30">
-                       <SelectTrigger>
-                         <SelectValue />
-                       </SelectTrigger>
-                       <SelectContent>
-                         <SelectItem value="20">20 (Fast)</SelectItem>
-                         <SelectItem value="30">30 (Balanced)</SelectItem>
-                         <SelectItem value="50">50 (High Quality)</SelectItem>
-                       </SelectContent>
-                     </Select>
-                   </div>
-                 </div>
-
-                 <div className="space-y-3 pt-2">
-                   <div className="flex items-center justify-between">
-                     <Label>Guidance Scale</Label>
-                     <span className="text-xs text-muted-foreground">{guidanceScale[0]}</span>
-                   </div>
-                   <Slider 
-                     value={guidanceScale} 
-                     onValueChange={setGuidanceScale} 
-                     max={20} 
-                     step={0.5} 
-                     className="py-2"
-                   />
-                 </div>
-               </>
-            )}
-          </div>
-
-          <div className="mt-auto pt-6 border-t border-border">
-            <div className="flex justify-between items-center mb-4 text-sm text-muted-foreground">
-              <span>Cost estimation</span>
-              <span className="font-medium text-foreground">{selectedModel?.cost || 0} Credits</span>
-            </div>
-            <Button 
-              className="w-full h-12 text-base font-semibold shadow-lg shadow-primary/20 bg-primary hover:bg-primary/90 transition-all active:scale-[0.98]" 
-              size="lg"
-              disabled={isGenerating || !prompt}
-              onClick={handleGenerate}
-            >
-              {isGenerating ? (
-                <>
-                  <Loader2 className="mr-2 h-5 w-5 animate-spin" />
-                  Generating...
-                </>
-              ) : (
-                <>
-                  <Sparkles className="mr-2 h-5 w-5" />
-                  Generate
-                </>
-              )}
-            </Button>
           </div>
         </div>
 
