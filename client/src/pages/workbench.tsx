@@ -195,16 +195,6 @@ export default function Workbench() {
                   </Button>
                 </div>
 
-                {/* Footer Message */}
-                {selectedModel && (
-                  <div className="flex items-center justify-between text-xs text-muted-foreground pt-2 border-t border-border/30">
-                     <span>{selectedModel.description}</span>
-                     <div className="flex items-center gap-2">
-                        <div className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />
-                        <span>Ready to generate</span>
-                     </div>
-                  </div>
-                )}
               </div>
            </div>
         </div>
